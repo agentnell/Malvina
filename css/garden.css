@@ -1,0 +1,105 @@
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body {
+min-height: 100vh;
+font-family: Georgia, serif;
+color: #42677d;
+background: linear-gradient(180deg, #cceeff, #e8f7ff, #d9f3ed);
+}
+.garden-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 22px 8%;
+background: rgba(255, 255, 255, 0.45);
+}
+.garden-header a {
+color: #527b91;
+text-decoration: none;
+}
+.garden-header span {
+font-size: 20px;
+}
+.garden {
+max-width: 900px;
+margin: 55px auto;
+padding: 20px;
+text-align: center;
+}
+.garden h1 {
+font-size: 38px;
+margin-bottom: 12px;
+}
+.subtitle {
+color: #7195a8;
+margin-bottom: 40px;
+}
+.garden-info {
+display: flex;
+justify-content: space-between;
+margin-bottom: 18px;
+font-size: 18px;
+}
+.flower-bed {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 18px;
+padding: 25px;
+background: rgba(255, 255, 255, 0.45);
+border: 2px solid rgba(255, 255, 255, 0.8);
+border-radius: 25px;
+}
+.plot {
+min-height: 125px;
+border: none;
+border-radius: 18px;
+background: #e5f5e9;
+color: #82a993;
+font-size: 38px;
+cursor: pointer;
+transition: 0.2s;
+}
+.plot:hover {
+transform: scale(1.04);
+background: #d7efdf;
+}
+.garden-actions {
+margin-top: 35px;
+}
+.garden-actions h2 {
+margin-bottom: 20px;
+}
+.garden-actions button {
+margin: 6px;
+padding: 13px 22px;
+border: none;
+border-radius: 25px;
+background: #ffffff;
+color: #527b91;
+font-size: 16px;
+cursor: pointer;
+}
+.garden-actions button:hover {
+background: #e8f5ff;
+transform: translateY(-2px);
+}
+#garden-message {
+margin-top: 20px;
+color: #7195a8;
+}
+@media (max-width: 600px) {
+.garden h1 {
+font-size: 29px;
+}
+.flower-bed {
+    gap: 10px;
+    padding: 12px;
+}
+
+.plot {
+    min-height: 90px;
+}
+}

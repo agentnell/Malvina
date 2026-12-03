@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Мы ♡</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/us.css">
+
+</head>
+
+<body>
+
+    <header class="main-header">
+
+        <a href="index.html" class="logo">M & S ♡</a>
+
+        <nav class="main-nav">
+
+            <a href="index.html">Главная</a>
+
+            <a href="us.html">Мы</a>
+
+            <a href="garden.html">Наш садик</a>
+
+            <a href="games.html">Игры</a>
+
+            <a href="notes.html">Записки</a>
+
+        </nav>
+
+    </header>
+
+    <main class="us-page">
+
+        <h1>Мы.</h1>
+
+        <p>наши маленькие воспоминания ♡</p>
+
+        <section class="memory-gallery">
+
+            <div class="memory-item">
+
+                <img src="images/memories/photo1.jpg" alt="Наше воспоминание">
+
+                <p>любовь какашек ♡</p>
+
+            </div>
+
+            <div class="memory-item">
+
+                <img src="images/memories/photo2.jpg" alt="Наше воспоминание">
+
+                <p>любовь какашек ♡</p>
+
+            </div>
+
+            <div class="memory-item">
+
+                <img src="images/memories/photo3.jpg" alt="Наше воспоминание">
+
+                <p>любовь какашек ♡</p>
+
+            </div>
+
+            <div class="memory-item">
+
+                <img src="images/memories/photo4.jpg" alt="Наше воспоминание">
+
+                <p>любовь какашек ♡</p>
+
+            </div>
+
+            <div class="memory-item">
+
+                <img src="images/memories/photo5.jpg" alt="Наше воспоминание">
+
+                <p>любовь какашек ♡</p>
+
+            </div>
+
+            <div class="memory-item">
+
+                <img src="images/memories/photo6.jpg" alt="Наше воспоминание">
+
+                <p>любовь какашек ♡</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div class="photo-viewer" id="photo-viewer">
+
+        <button class="viewer-close" id="viewer-close">×</button>
+
+        <img id="viewer-image" src="" alt="Увеличенное фото">
+
+    </div>
+
+    <footer class="main-footer">
+
+        сделано с любовью ♡ M & S
+
+    </footer>
+
+    <script>
+
+        const photos = document.querySelectorAll(".memory-item img");
+
+        const viewer = document.getElementById("photo-viewer");
+
+        const viewerImage = document.getElementById("viewer-image");
+
+        const closeViewer = document.getElementById("viewer-close");
+
+        photos.forEach(photo => {
+
+            photo.addEventListener("click", () => {
+
+                viewerImage.src = photo.src;
+
+                viewer.classList.add("active");
+
+            });
+
+        });
+
+        closeViewer.addEventListener("click", () => {
+
+            viewer.classList.remove("active");
+
+        });
+
+        viewer.addEventListener("click", event => {
+
+            if (event.target === viewer) {
+
+                viewer.classList.remove("active");
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,1232 @@
+/* ОСНОВА */
+.games-page {
+width: min(1050px, 90%);
+margin: 0 auto;
+padding: 65px 20px;
+color: #526f80;
+box-sizing: border-box;
+}
+
+/* ЗАГОЛОВОК */
+.games-intro {
+text-align: center;
+margin-bottom: 45px;
+}
+
+.small-label {
+color: #829eac;
+font-size: 11px;
+letter-spacing: 3px;
+}
+
+.games-intro h1 {
+font-family: Georgia, serif;
+font-size: 44px;
+font-weight: normal;
+color: #426d85;
+margin: 15px 0;
+}
+
+.games-intro p {
+color: #7898a9;
+font-size: 17px;
+}
+
+.intro-star {
+color: #91b9c9;
+font-size: 22px;
+margin-top: 15px;
+}
+
+/* КАРТОЧКИ ИГР */
+.game-card {
+background: rgba(255, 255, 255, 0.78);
+border: 1px solid rgba(255, 255, 255, 0.95);
+border-radius: 28px;
+padding: 35px;
+margin-bottom: 35px;
+box-shadow: 0 10px 35px rgba(80, 120, 145, 0.10);
+text-align: center;
+backdrop-filter: blur(8px);
+}
+
+.game-icon {
+font-size: 38px;
+margin-bottom: 8px;
+}
+
+.game-card h2 {
+color: #527b91;
+font-family: Georgia, serif;
+font-size: 29px;
+font-weight: normal;
+margin: 8px 0 12px;
+}
+
+.game-description {
+color: #8299a6;
+margin-bottom: 25px;
+}
+
+/* СТАТИСТИКА */
+.game-stats,
+.territory-stats {
+display: flex;
+justify-content: center;
+gap: 18px;
+margin: 20px 0;
+}
+
+.stat {
+background: #edf6f6;
+border-radius: 16px;
+padding: 12px 25px;
+display: flex;
+flex-direction: column;
+gap: 5px;
+color: #7898a9;
+}
+
+.stat strong {
+color: #527b91;
+font-size: 20px;
+}
+
+/* MEMORY */
+.memory-board {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 13px;
+max-width: 560px;
+margin: 25px auto;
+}
+
+.memory-card {
+min-height: 105px;
+border: 1px solid #dcebed;
+border-radius: 20px;
+background: linear-gradient(145deg, #f8ffff, #e5f1f3);
+color: #64899b;
+font-size: 36px;
+cursor: pointer;
+box-shadow: 0 4px 12px rgba(90, 130, 150, 0.08);
+transition: 0.25s;
+}
+
+.memory-card:hover {
+transform: translateY(-4px);
+background: #e2f1f3;
+}
+
+.memory-card.opened {
+background: #dceef2;
+border-color: #aacbd5;
+}
+
+.memory-card.found {
+background: #e9f4e9;
+border-color: #c9dfc9;
+cursor: default;
+opacity: 0.85;
+}
+
+/* СООБЩЕНИЯ */
+.game-message {
+min-height: 24px;
+color: #7898a9;
+font-size: 16px;
+margin: 18px 0;
+}
+
+/* КНОПКИ */
+.game-button {
+border: 1px solid #d5e7eb;
+border-radius: 30px;
+padding: 13px 27px;
+background: #eaf4f5;
+color: #527b91;
+font-family: Georgia, serif;
+font-size: 15px;
+cursor: pointer;
+transition: 0.25s;
+margin: 6px;
+}
+
+.game-button:hover {
+background: #d8ebef;
+transform: translateY(-2px);
+}
+
+.game-button[hidden] {
+display: none;
+}
+
+.restart-button {
+background: #f7e9ef;
+border-color: #f0d7e2;
+color: #a87591;
+}
+
+/* ВИКТОРИНА */
+.quiz-card {
+padding-top: 40px;
+}
+
+.quiz-counter {
+display: inline-block;
+background: #edf6f6;
+color: #7898a9;
+border-radius: 20px;
+padding: 9px 20px;
+margin: 12px 0;
+font-size: 14px;
+}
+
+.quiz-question {
+color: #527b91;
+font-family: Georgia, serif;
+font-size: 24px;
+font-weight: normal;
+margin: 20px 0;
+}
+
+.quiz-answers {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 13px;
+max-width: 650px;
+margin: 25px auto;
+}
+
+.quiz-answer {
+background: #f2f8f8;
+border: 1px solid #dcebed;
+border-radius: 18px;
+padding: 17px 12px;
+color: #64899b;
+font-family: Georgia, serif;
+font-size: 16px;
+cursor: pointer;
+transition: 0.25s;
+}
+
+.quiz-answer:hover:not(:disabled) {
+background: #e1f0f2;
+transform: translateY(-3px);
+}
+
+.quiz-answer:disabled {
+cursor: default;
+opacity: 0.85;
+}
+
+.quiz-answer.correct {
+background: #e4f2e5;
+border-color: #b8d9bd;
+color: #60866b;
+}
+
+.quiz-answer.wrong {
+background: #f8e9ed;
+border-color: #edcbd6;
+color: #a87591;
+}
+
+/* ЗАХВАТ ТЕРРИТОРИИ */
+.territory-card {
+overflow: hidden;
+}
+
+.territory-legend {
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+gap: 18px;
+margin: 20px 0;
+color: #7898a9;
+font-size: 14px;
+}
+
+#territory-board {
+display: block;
+width: 100%;
+max-width: 720px;
+height: auto;
+margin: 20px auto;
+border: 3px solid #dcebed;
+border-radius: 18px;
+background: #f4f9f8;
+box-shadow: 0 5px 18px rgba(80, 120, 145, 0.10);
+touch-action: none;
+}
+
+.territory-controls {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 5px;
+margin: 20px auto;
+}
+
+.territory-controls > div {
+display: flex;
+gap: 5px;
+}
+
+.direction-button {
+width: 48px;
+height: 43px;
+border: 1px solid #d5e7eb;
+border-radius: 13px;
+background: #eaf4f5;
+color: #527b91;
+font-size: 21px;
+cursor: pointer;
+touch-action: none;
+}
+
+.direction-button:active {
+background: #cfe5eb;
+transform: scale(0.94);
+}
+
+/* ПОДВАЛ */
+.games-footer {
+text-align: center;
+color: #91aab5;
+font-size: 13px;
+padding: 30px 0;
+}
+
+/* ТЕЛЕФОН */
+@media (max-width: 650px) {
+.games-page {
+padding: 40px 12px;
+}
+
+.games-intro h1 {
+    font-size: 32px;
+}
+
+.game-card {
+    padding: 23px 15px;
+    border-radius: 22px;
+}
+
+.memory-board {
+    gap: 8px;
+}
+
+.memory-card {
+    min-height: 70px;
+    font-size: 27px;
+}
+
+.quiz-answers {
+    grid-template-columns: 1fr;
+}
+
+.quiz-question {
+    font-size: 20px;
+}
+
+.game-stats,
+.territory-stats {
+    gap: 8px;
+}
+
+.stat {
+    padding: 10px 15px;
+}
+
+.territory-legend {
+    gap: 10px;
+    font-size: 12px;
+}
+
+#territory-board {
+    border-radius: 12px;
+}
+}
+/* ИГРА — ПОЙМАЙ ШАРИК */
+
+.catcher-stats {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 18px;
+
+    margin: 20px 0;
+
+}
+
+.catcher-arena {
+
+    max-width: 600px;
+
+    margin: 20px auto;
+
+    overflow: hidden;
+
+    border: 2px solid #dcebed;
+
+    border-radius: 20px;
+
+    background: #f5fbfc;
+
+}
+
+#catcher-board {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+}
+
+.catcher-controls {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+
+}
+
+.catcher-controls .game-button {
+
+    min-width: 55px;
+
+}
+
+@media (max-width: 650px) {
+
+    .catcher-arena {
+
+        border-radius: 14px;
+
+    }
+
+    .catcher-controls {
+
+        gap: 5px;
+
+    }
+
+}
+/* =====================================
+
+   🍰 MALVINA'S BAKERY — КОНДИТЕРСКАЯ
+
+===================================== */
+
+.cake-game {
+
+    position: relative;
+
+    overflow: hidden;
+
+    margin-top: 35px;
+
+    padding: 35px 25px;
+
+    border: 2px solid #ffd2e7;
+
+    border-radius: 30px;
+
+    background:
+
+        radial-gradient(circle at 10% 10%, #fff 0 3px, transparent 4px),
+
+        radial-gradient(circle at 90% 20%, #fff 0 4px, transparent 5px),
+
+        linear-gradient(145deg, #fff0f7, #fce1f2 45%, #e8e5ff);
+
+    box-shadow: 0 15px 40px rgba(207, 116, 165, 0.18);
+
+}
+
+.cake-header {
+
+    position: relative;
+
+    text-align: center;
+
+    padding: 15px 10px 30px;
+
+}
+
+.cake-icon {
+
+    font-size: 65px;
+
+    filter: drop-shadow(0 8px 8px #e8a5c5);
+
+    animation: cakeFloat 3s ease-in-out infinite;
+
+}
+
+@keyframes cakeFloat {
+
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+
+    50% { transform: translateY(-10px) rotate(4deg); }
+
+}
+
+.cake-sparkle {
+
+    position: absolute;
+
+    right: 20%;
+
+    top: 0;
+
+    font-size: 30px;
+
+    animation: cakeSparkle 2s infinite;
+
+}
+
+@keyframes cakeSparkle {
+
+    50% { transform: scale(1.4) rotate(20deg); opacity: .6; }
+
+}
+
+.cake-small-title {
+
+    color: #c26b9d;
+
+    font-size: 11px;
+
+    font-weight: 900;
+
+    letter-spacing: 4px;
+
+}
+
+.cake-header h2 {
+
+    color: #a84e83;
+
+    font-size: clamp(27px, 5vw, 40px);
+
+    margin: 8px 0;
+
+}
+
+.cake-header > p:last-child {
+
+    color: #986b88;
+
+}
+
+.cake-kitchen {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 25px;
+
+    max-width: 950px;
+
+    margin: auto;
+
+    align-items: start;
+
+}
+
+.cake-preview,
+
+.cake-editor {
+
+    padding: 22px;
+
+    border: 2px solid rgba(255,255,255,.9);
+
+    border-radius: 25px;
+
+    background: rgba(255,255,255,.65);
+
+    box-shadow: 0 10px 25px rgba(184, 111, 151, .12);
+
+    backdrop-filter: blur(10px);
+
+}
+
+.cake-preview-title {
+
+    text-align: center;
+
+    color: #c26b9d;
+
+    font-weight: 900;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+}
+
+.cake-stage {
+
+    position: relative;
+
+    height: 290px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    overflow: hidden;
+
+    border-radius: 22px;
+
+    margin-top: 15px;
+
+    background:
+
+        radial-gradient(ellipse at 50% 75%, #fff 0 10%, transparent 55%),
+
+        linear-gradient(160deg, #fff5fa, #e8e4ff);
+
+}
+
+.cake-plate {
+
+    position: absolute;
+
+    width: 85%;
+
+    height: 30px;
+
+    bottom: 49px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(#fff, #e7c6df);
+
+    box-shadow: 0 9px 15px #d9b2d1;
+
+}
+
+.cake-dessert {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 190px;
+
+    height: 135px;
+
+    margin-top: 35px;
+
+    filter: drop-shadow(0 12px 7px rgba(150, 91, 117, .2));
+
+    transition: transform .3s;
+
+}
+
+.cake-dessert:hover {
+
+    transform: scale(1.04);
+
+}
+
+.cake-layer {
+
+    position: absolute;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 65px;
+
+    border: 2px solid rgba(255,255,255,.55);
+
+    background: linear-gradient(90deg, #e9a66c, #ffd2a0, #e9a66c);
+
+}
+
+.cake-layer-bottom {
+
+    bottom: 0;
+
+    border-radius: 8px 8px 18px 18px;
+
+}
+
+.cake-layer-top {
+
+    bottom: 48px;
+
+    height: 65px;
+
+    border-radius: 15px 15px 8px 8px;
+
+}
+
+.cake-top {
+    position: absolute;
+    z-index: 4;
+    top: 173Spx;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 190px;
+    height: 24px;
+    border-radius: 50%;
+    background: #ff9fc9;
+    box-shadow: inset 0 -5px 0 rgba(180, 70, 130, .12);
+}
+
+.cake-decoration {
+
+    position: absolute;
+
+    z-index: 5;
+
+    top: -28px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 35px;
+
+    filter: drop-shadow(0 3px 3px #d7a0c0);
+
+}
+
+.cake-stars {
+
+    position: absolute;
+
+    top: 35px;
+
+    width: 100%;
+
+    text-align: center;
+
+    color: #e5b5d3;
+
+    font-size: 22px;
+
+    pointer-events: none;
+
+}
+
+.cake-preview-caption {
+
+    text-align: center;
+
+    color: #a56b91;
+
+    font-size: 13px;
+
+    margin: 18px 0 0;
+
+}
+
+.cake-step {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin: 5px 0 15px;
+
+}
+
+.cake-step-number {display: grid;
+
+    place-items: center;
+
+    min-width: 38px;
+
+    height: 38px;
+
+    border-radius: 13px;
+
+    background: linear-gradient(135deg, #ffb6d8, #d7baff);
+
+    color: white;
+
+    font-weight: 900;
+
+    box-shadow: 0 4px 10px #eac4df;
+
+}
+
+.cake-step h3 {
+
+    color: #a84e83;
+
+    margin: 0;
+
+    font-size: 17px;
+
+}
+
+.cake-step p {
+
+    color: #ad85a0;
+
+    margin: 3px 0 0;
+
+    font-size: 12px;
+
+}
+
+.cake-options {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 9px;
+
+    margin-bottom: 25px;
+
+}
+
+.cake-option {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 5px;
+
+    min-width: 75px;
+
+    min-height: 75px;
+
+    padding: 10px;
+
+    border: 2px solid #f4d9e9;
+
+    border-radius: 17px;
+
+    background: white;
+
+    color: #a85f8c;
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+    transition: .2s;
+
+}
+
+.cake-option span {
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+.cake-option:hover {
+
+    transform: translateY(-4px);
+
+    border-color: #ee9bc4;
+
+}
+
+.cake-option.selected {
+
+    border-color: #e77fb5;
+
+    background: #fff0f8;
+
+    box-shadow: 0 4px 13px #efc3dd;
+
+    transform: translateY(-3px);
+
+}
+
+.cake-colors {
+
+    display: flex;
+
+    gap: 12px;
+
+    margin: 15px 0 28px;
+
+}
+
+.cake-color {
+
+    width: 38px;
+
+    height: 38px;
+
+    border: 3px solid white;
+
+    border-radius: 50%;
+
+    box-shadow: 0 2px 8px #d8b6ce;
+
+    cursor: pointer;
+
+    transition: .2s;
+
+}
+
+.cake-color.selected {
+
+    outline: 3px solid #d77eae;
+
+    transform: scale(1.15);
+
+}
+
+.cake-name-box {
+
+    margin-top: 25px;
+
+}
+
+.cake-name-box label {
+
+    display: block;
+
+    color: #a84e83;
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    margin-bottom: 9px;
+
+}
+
+.cake-name-box input {
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 13px;
+
+    border: 2px solid #f0c9df;
+
+    border-radius: 13px;
+
+    outline: none;
+
+    background: white;
+
+    color: #995c81;
+
+}
+
+.cake-name-box input:focus {
+
+    border-color: #e77fb5;
+
+    box-shadow: 0 0 0 3px #fce0ef;
+
+}
+
+.cake-finish {
+
+    width: 100%;
+
+    margin-top: 18px;
+
+    padding: 16px;
+
+    border: none;
+
+    border-radius: 16px;
+
+    background: linear-gradient(135deg, #f78fbd, #c18be8);
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: 900;
+
+    cursor: pointer;
+
+    box-shadow: 0 7px 0 #bd79a9, 0 12px 20px #e9bddb;
+
+    transition: .2s;
+
+}
+
+.cake-finish:hover {
+
+    transform: translateY(-3px);
+
+    filter: brightness(1.06);
+
+}
+
+.cake-finish:active {
+
+    transform: translateY(4px);
+
+    box-shadow: 0 3px 0 #bd79a9;
+
+}
+
+.cake-reset {
+
+    display: block;
+
+    margin: 17px auto 0;
+
+    border: none;
+
+    background: transparent;
+
+    color: #b77c9f;
+
+    cursor: pointer;
+
+    font-weight: 700;
+
+}
+
+.cake-result {
+
+    max-width: 500px;
+
+    margin: 30px auto 0;
+
+    padding: 25px;
+
+    text-align: center;
+
+    border: 2px dashed #e99bc4;
+
+    border-radius: 25px;
+
+    background: #fff8fc;
+
+    animation: cakeAppear .5s ease;
+
+}
+
+@keyframes cakeAppear {
+
+    from { opacity: 0; transform: scale(.8); }
+
+    to { opacity: 1; transform: scale(1); }
+
+}
+
+.cake-result-icon {
+
+    font-size: 55px;
+
+}
+
+.cake-result h3 {
+
+    color: #b6538d;
+
+    font-size: 25px;
+
+}
+
+.cake-result p {
+
+    color: #a87c99;
+
+}
+
+#cake-final-name {
+
+    color: #d36da8;
+
+    font-size: 21px;
+
+    font-weight: 900;
+
+    margin-top: 15px;
+
+}
+
+@media (max-width: 700px) {
+
+    .cake-game {
+
+        padding: 22px 12px;
+
+    }
+
+    .cake-kitchen {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .cake-preview,
+
+    .cake-editor {
+
+        padding: 16px;
+
+    }
+
+    .cake-stage {
+
+        height: 260px;
+
+    }
+
+}
+/* ═══ MALVINA'S DREAM CAKE ═══ */
+
+.cake-dessert {
+
+    width: 220px;
+
+    height: 170px;
+
+    margin-top: 30px;
+
+    position: relative;
+
+    transform: perspective(700px) rotateX(-3deg);
+
+    filter: drop-shadow(0 14px 12px rgba(170, 90, 130, .22));
+
+}
+
+.cake-layer {
+
+    border: 2px solid rgba(255,255,255,.8);
+
+    box-shadow:
+
+        inset 0 5px 8px rgba(255,255,255,.35),
+
+        inset 0 -7px 10px rgba(180,90,90,.13),
+
+        0 5px 8px rgba(150,80,100,.12);
+
+}
+
+.cake-layer-bottom {
+
+    bottom: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 58px;
+
+    border-radius: 8px 8px 18px 18px;
+
+}
+
+.cake-layer-middle {
+
+    position: absolute;
+
+    bottom: 48px;
+
+    left: 7%;
+
+    width: 86%;
+
+    height: 53px;
+
+    border-radius: 10px;
+
+}
+
+.cake-layer-top {
+
+    bottom: 92px;
+
+    left: 14%;
+
+    width: 72%;
+
+    height: 48px;
+
+    border-radius: 13px 13px 8px 8px;
+
+}
+
+.cake-top {
+    position: absolute;
+    left: 50%;
+    bottom: 127px;
+    width: 72%;
+    height: 27px;
+    border-radius: 50%;
+    z-index: 3;
+    background: #ff9fc9;
+    box-shadow: inset 0 5px 8px rgba(255,255,255,.45);
+}
+
+/* Кремовые потёки */
+
+.cake-dessert::after {
+
+    content: " ";
+
+    position: absolute;
+
+    z-index: 6;
+
+    top: 14px;
+
+    left: 14%;
+
+    width: 72%;
+
+    height: 17px;
+
+    background:
+
+        radial-gradient(ellipse at 15% 0%, white 0 9px, transparent 10px),
+
+        radial-gradient(ellipse at 50% 0%, white 0 8px, transparent 9px),
+
+        radial-gradient(ellipse at 85% 0%, white 0 10px, transparent 11px);
+
+    opacity: .8;
+
+    pointer-events: none;
+
+}
+
+/* Мягкое сияние */
+
+.cake-dessert:hover {
+
+    filter: drop-shadow(0 17px 16px rgba(210,100,160,.32));
+
+}

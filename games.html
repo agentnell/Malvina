@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наши игры ♡</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/games.css">
+</head>
+<body>
+
+<header class="main-header">
+    <a href="index.html" class="logo">M & S ♡</a>
+    <nav class="main-nav">
+        <a href="index.html">Главная</a>
+        <a href="us.html">Мы</a>
+        <a href="garden.html">Наш садик</a>
+        <a href="games.html">Игры</a>
+        <a href="notes.html">Записки</a>
+        <a href="galaxy.html">Галактика</a>
+    </nav>
+</header>
+
+<main class="games-page">
+
+    <section class="games-intro">
+        <span class="small-label">МАЛЕНЬКИЙ УГОЛОК ВЕСЕЛЬЯ</span>
+        <h1>Наши игры ♡</h1>
+        <p>Немного веселья для нас двоих</p>
+        <div class="intro-star">✧ ♡ ✧</div>
+    </section>
+
+    <!-- ИГРА 1 — ПАМЯТЬ -->
+    <section class="game-card">
+        <div class="game-icon">🐱</div>
+        <h2>Угадай пару</h2>
+        <p class="game-description">Найди все одинаковые карточки!</p>
+
+        <div class="game-stats">
+            <div class="stat">
+                <span>Ходы</span>
+                <strong id="moves">0</strong>
+            </div>
+            <div class="stat">
+                <span>Найдено пар</span>
+                <strong id="pairs">0 / 6</strong>
+            </div>
+        </div>
+
+        <div id="memory-board" class="memory-board"></div>
+        <p id="memory-message" class="game-message">
+            Найди все одинаковые карточки ♡
+        </p>
+        <button id="restart-memory" class="game-button">
+            Начать заново
+        </button>
+    </section>
+
+    <!-- ИГРА 2 — ВИКТОРИНА -->
+    <section class="game-card quiz-card">
+        <div class="game-icon">💗</div>
+        <h2>Наша викторина</h2>
+        <p class="game-description">
+            Проверим, насколько хорошо ты меня знаешь!
+        </p>
+
+        <div id="quiz-counter" class="quiz-counter"></div>
+        <h3 id="quiz-question" class="quiz-question">
+            Готова проверить свои знания?
+        </h3>
+        <div id="quiz-answers" class="quiz-answers"></div>
+        <p id="quiz-message" class="game-message"></p>
+
+        <button id="quiz-next" class="game-button" hidden>
+            Следующий вопрос →
+        </button>
+        <button id="quiz-restart" class="game-button restart-button" hidden>
+            Пройти ещё раз ♡
+        </button>
+    </section>
+
+    <!-- ИГРА 3 — ЗАХВАТ ТЕРРИТОРИИ -->
+    <section class="game-card territory-card">
+        <div class="game-icon">🗺️</div>
+        <h2>Захват территории</h2>
+        <p class="game-description">
+            Расширяй свою территорию, обводи участки и не попадайся соперникам!
+        </p>
+
+        <div class="territory-stats">
+            <div class="stat">
+                <span>Твоя территория</span>
+                <strong id="territory-score">0%</strong>
+            </div>
+            <div class="stat">
+                <span>Рекорд</span>
+                <strong id="territory-record">0%</strong>
+            </div>
+        </div>
+
+        <div class="territory-legend">
+            <span>💙 Ты</span>
+            <span>💗 Соперники</span>
+            <span>⬜ Свободная земля</span>
+        </div>
+
+        <canvas id="territory-board" width="720" height="480">
+            Твой браузер не поддерживает игру.
+        </canvas>
+
+        <p id="territory-message" class="game-message">
+            Управляй стрелками или WASD. Захватывай новые земли!
+        </p>
+
+        <div class="territory-controls">
+            <button class="direction-button" data-direction="up">↑</button>
+            <div>
+                <button class="direction-button" data-direction="left">←</button>
+                <button class="direction-button" data-direction="down">↓</button>
+                <button class="direction-button" data-direction="right">→</button>
+            </div>
+        </div>
+
+        <button id="territory-restart" class="game-button">
+            Начать заново ♡
+        </button>
+    </section>
+<!-- ИГРА 4 — ПОЙМАЙ ШАРИК -->
+
+<section class="game-card catcher-card">
+
+    <div class="game-icon">🧺</div>
+
+    <h2>Какули 💩</h2>
+
+    <p class="game-description">
+
+        Нажми «Начать игру» и лови какули! 💩
+
+    </p>
+
+    <div class="catcher-stats">
+
+        <div class="stat">
+
+            <span>Очки</span>
+
+            <strong id="catcher-score">0</strong>
+
+        </div>
+
+        <div class="stat">
+
+            <span>Рекорд</span>
+
+            <strong id="catcher-record">0</strong>
+
+        </div>
+
+    </div>
+
+    <div class="catcher-arena">
+
+        <canvas id="catcher-board" width="600" height="400">
+
+            Твой браузер не поддерживает игру.
+
+        </canvas>
+
+    </div>
+
+    <p id="catcher-message" class="game-message">
+
+        Начать игру ♡
+
+    </p>
+
+    <div class="catcher-controls">
+
+        <button id="catcher-left" class="game-button">←</button>
+
+        <button id="catcher-start" class="game-button">Начать игру ♡</button>
+
+        <button id="catcher-right" class="game-button">→</button>
+
+    </div>
+
+</section>
+   <!-- ИГРА 5 — ПРИГОТОВЬ ТОРТИК -->
+
+<section class="game-card cake-game">
+
+    <div class="cake-header">
+
+        <span class="cake-sparkle">✨</span>
+
+        <div class="cake-icon">🍰</div>
+
+        <p class="cake-small-title">MALVINA'S BAKERY</p>
+
+        <h2>Приготовь тортик! Повар спрашивает повара...</h2>
+
+        <p>Создай самый красивый тортик для любимой девочки ♡</p>
+
+    </div>
+
+    <div class="cake-kitchen">
+
+        <div class="cake-preview">
+
+            <div class="cake-preview-title">ТВОЁ ПРОИЗВЕДЕНИЕ ♡</div>
+
+            <div class="cake-stage">
+
+                <div class="cake-plate"></div>
+                <div class="cake-dessert" id="cake-dessert">
+                <div class="cake-decoration" id="cake-decoration">🍓</div>
+    <div class="cake-top" id="cake-top"></div>
+
+             <div class="cake-layer cake-layer-top" id="cake-layer-top"></div>
+
+            <div class="cake-layer cake-layer-middle" id="cake-layer-middle"></div>
+
+             <div class="cake-layer cake-layer-bottom" id="cake-layer-bottom"></div>
+            </div>
+
+                
+
+                <div class="cake-stars">✦　✨　✦</div>
+
+            </div>
+
+            <p class="cake-preview-caption" id="cake-caption">
+
+                Твой тортик пока ждёт украшений...
+
+            </p>
+
+        </div>
+
+        <div class="cake-editor">
+
+            <div class="cake-step">
+
+                <span class="cake-step-number">01</span>
+
+
+                    <h3>Выбери вкус</h3>
+
+                    <p>Из чего будет твой тортик?</p>
+
+                </div>
+
+
+            <div class="cake-options" id="cake-flavors">
+
+                <button class="cake-option selected" data-flavor="vanilla">
+
+                    🍦<span>Ваниль</span>
+
+                </button>
+
+                <button class="cake-option" data-flavor="chocolate">
+
+                    🍫<span>Шоколад</span>
+
+                </button>
+
+                <button class="cake-option" data-flavor="strawberry">
+
+                    🍓<span>Клубника</span>
+
+                </button>
+
+            </div>
+
+            <div class="cake-step">
+
+                <span class="cake-step-number">02</span>
+
+                <div>
+
+                    <h3>Выбери крем</h3>
+
+                    <p>Сделаем его красивым!</p>
+
+                </div>
+
+            </div>
+
+            <div class="cake-colors" id="cake-colors">
+
+                <button class="cake-color selected" data-color="#ff9fc9" style="background:#ff9fc9"></button>
+
+                <button class="cake-color" data-color="#a8dfff" style="background:#a8dfff"></button>
+
+                <button class="cake-color" data-color="#c8a5ff" style="background:#c8a5ff"></button>
+
+                <button class="cake-color" data-color="#fff0b5" style="background:#fff0b5"></button>
+
+                <button class="cake-color" data-color="#ffffff" style="background:#ffffff"></button>
+
+            </div>
+
+            <div class="cake-step">
+
+                <span class="cake-step-number">03</span>
+
+                <div>
+
+                    <h3>Украшения</h3>
+
+                    <p>Добавь что-нибудь милое ♡</p>
+
+                </div>
+
+            </div>
+
+            <div class="cake-options cake-decorations" id="cake-decorations">
+
+                <button class="cake-option selected" data-decor="🍓">🍓<span>Ягоды</span></button>
+
+                <button class="cake-option" data-decor="🍒">🍒<span>Вишни</span></button>
+
+                <button class="cake-option" data-decor="🦋">🦋<span>Бабочки</span></button>
+
+                <button class="cake-option" data-decor="💗">💗<span>Сердечки</span></button>
+
+                <button class="cake-option" data-decor="⭐">⭐<span>Звёзды</span></button>
+
+                <button class="cake-option" data-decor="🌸">🌸<span>Цветочки</span></button>
+
+            </div>
+
+            <div class="cake-name-box">
+
+                <label for="cake-name">Название твоего тортика</label>
+
+                <input id="cake-name" type="text" maxlength="30"
+
+                    placeholder="Например, Саида босс ♡">
+
+            </div><button class="cake-finish" id="cake-finish">
+
+                Создать тортик! ✨
+
+            </button>
+
+            <button class="cake-reset" id="cake-reset">
+
+                Начать заново ↻
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="cake-result" id="cake-result" hidden>
+
+        <div class="cake-result-icon">🎀</div>
+
+        <h3>Тортик готов! Жан ты умница</h3>
+
+        <p>Твой торт готов, покорми любимую хихи</p>
+
+        <div id="cake-final-name"></div>
+
+    </div>
+
+</section>
+<footer class="games-footer">
+        Сделано с любовью ♡ M & S
+    </footer>
+
+</main>
+
+<script src="js/games.js"></script>
