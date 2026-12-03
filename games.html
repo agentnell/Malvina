@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Наши игры ♡</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/games.css">
+
+</head>
+
+<body>
+
+    <header class="main-header">
+
+        <a href="index.html" class="logo">M & S ♡</a>
+
+        <nav class="main-nav">
+
+            <a href="index.html">Главная</a>
+
+            <a href="us.html">Мы</a>
+
+            <a href="garden.html">Наш садик</a>
+
+            <a href="games.html">Игры</a>
+
+            <a href="notes.html">Записки</a>
+
+            <a href="galaxy.html">Галактика</a>
+
+        </nav>
+
+    </header>
+
+    <main class="games-page">
+
+        <section class="games-intro">
+
+            <span class="small-label">МАЛЕНЬКИЙ УГОЛОК ВЕСЕЛЬЯ</span>
+
+            <h1>Наши игры ♡</h1>
+
+            <p>Немного веселья для нас двоих</p>
+
+            <div class="intro-star">✧ ♡ ✧</div>
+
+        </section>
+
+        <!-- ИГРА 1 -->
+
+        <section class="game-card">
+
+            <div class="game-icon">🐱</div>
+
+            <h2>Угадай пару</h2>
+
+            <p class="game-description">
+
+                Найди все одинаковые карточки!
+
+            </p>
+
+            <div class="game-stats">
+
+                <div class="stat">
+
+                    <span>Ходы</span>
+
+                    <strong id="moves">0</strong>
+
+                </div>
+
+                <div class="stat">
+
+                    <span>Найдено пар</span>
+
+                    <strong id="pairs">0 / 6</strong>
+
+                </div>
+
+            </div>
+
+            <div id="memory-board" class="memory-board"></div>
+
+            <p id="memory-message" class="game-message">
+
+                Найди все одинаковые карточки ♡
+
+            </p>
+
+            <button id="restart-memory" class="game-button">
+
+                Начать заново
+
+            </button>
+
+        </section>
+
+        <!-- ИГРА 2 -->
+
+        <section class="game-card quiz-card">
+
+            <div class="game-icon">💗</div>
+
+            <h2>Наша викторина</h2>
+
+            <p class="game-description">
+
+                Проверим, насколько хорошо ты меня знаешь!
+
+            </p>
+
+            <div id="quiz-counter" class="quiz-counter"></div>
+
+            <h3 id="quiz-question" class="quiz-question">
+
+                Готова проверить свои знания?
+
+            </h3>
+
+            <div id="quiz-answers" class="quiz-answers"></div>
+
+            <p id="quiz-message" class="game-message"></p>
+
+            <button id="quiz-next" class="game-button" hidden>
+
+                Следующий вопрос →
+
+            </button>
+
+            <button id="quiz-restart" class="game-button restart-button" hidden>
+
+                Пройти ещё раз ♡
+
+            </button>
+
+        </section>
+
+        <footer class="games-footer">
+
+            Сделано с любовью ♡ M & S
+
+        </footer>
+
+    </main>
+
+    <script src="js/games.js"></script>
+
+</body>
+
+</html>

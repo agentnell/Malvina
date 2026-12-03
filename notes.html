@@ -1,0 +1,81 @@
+<title>Маленькая почта ♡</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/notes.css">
+<title>Маленькая почта ♡</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/notes.css">
+
+<header class="notes-header">
+    <nav class="notes-nav">
+        <a href="./index.html">Главная</a>
+        <a href="us.html">Мы</a>
+        <a href="garden.html">Сад</a>
+        <a href="games.html">Игры</a>
+        <a href="notes.html">Записки</a>
+    </nav>
+</header>
+
+<main class="mailbox">
+
+    <div class="mailbox-heading">
+        <p class="mailbox-small">M & S</p>
+        <h1>маленькая почта ♡</h1>
+        <p>здесь спрятаны кое-что для тебя</p>
+    </div>
+
+    <section class="mail-categories">
+
+        <button class="mail-category" data-category="sad">
+            <span>💌</span>
+            <strong>когда грустно</strong>
+            <small>открыть письмо</small>
+        </button>
+
+        <button class="mail-category" data-category="miss">
+            <span>🧸</span>
+            <strong>когда скучаешь</strong>
+            <small>открыть письмо</small>
+        </button>
+
+        <button class="mail-category" data-category="night">
+            <span>🌙</span>
+            <strong>перед сном</strong>
+            <small>открыть письмо</small>
+        </button>
+
+        <button class="mail-category" data-category="random">
+            <span>🐈</span>
+            <strong>просто так</strong>
+            <small>открыть письмо</small>
+        </button>
+
+    </section>
+
+    <section class="letter-area" id="letter-area" hidden>
+
+        <div class="letter-envelope">💌</div>
+
+        <p class="letter-label">для моей любимой</p>
+
+        <div class="letter-text" id="letter-text"></div>
+
+        <button id="another-letter" class="another-letter">
+            ещё одно письмо ♡
+        </button>
+
+        <button id="back-to-mail" class="back-to-mail">
+            назад к конвертам
+        </button>
+
+    </section>
+
+    <footer class="mailbox-footer">
+        отправлено с любовью ♡
+        <p>M & S</p>
+    </footer>
+
+</main>
+
+<script src="js/notes.js"></script>
