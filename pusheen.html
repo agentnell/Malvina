@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8e8f1">
+  <title>Комната Пупка ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/pusheen.css">
+  <script src="js/pusheen.js" defer></script>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Основная навигация">
+    <a href="index.html">Главная</a>
+    <a href="us.html">Мы</a>
+    <a href="garden.html">Сад</a>
+    <a href="games.html">Игры</a>
+    <a href="notes.html">Заметки</a>
+    <a class="current" href="pusheen.html" aria-current="page">Комната Пупка</a>
+  </nav>
+
+  <header class="page-header">
+    <div class="eyebrow">✦ A LITTLE COZY PLACE ✦</div>
+    <h1>Комната Пупка <span>♡</span></h1>
+    <p>Создай самый уютный домик для любимого котика</p>
+  </header>
+
+  <main class="layout">
+    <section class="studio" aria-label="Комната">
+      <div class="studio-bar">
+        <div><strong>Мой уютный домик ♡</strong><small>Расставляй мебель так, как нравится</small></div>
+        <div class="toolbar">
+          <button class="soft-button" id="clear-room" type="button">⌫ Очистить</button>
+          <button class="soft-button save-button" id="save-room" type="button">↓ Сохранить</button>
+        </div>
+      </div>
+      <div class="room" id="room" aria-label="Поле для расстановки мебели">
+        <div class="wall-art wall-art-left">♡</div>
+        <div class="window"><div class="window-sky"><span>☁</span><span>☁</span></div><div class="window-cross"></div></div>
+        <div class="curtain curtain-left"></div><div class="curtain curtain-right"></div>
+        <div class="string-lights">✦　♡　✦　♡　✦　♡　✦</div>
+        <div class="baseboard"></div>
+        <div class="floor"></div>
+        <div class="room-items" id="room-items"></div>
+        <div class="pusheen-character" id="pusheen-character" aria-label="Пупок, котик" title="Пупок">
+
+        </div>
+      </div>
+      <p class="hint" id="hint">Выбери предмет справа, затем перетащи его по комнате ♡</p>
+      <div class="selection-tools" id="selection-tools" hidden>
+        <button type="button" id="rotate-item" title="Повернуть">↻</button>
+        <button type="button" id="smaller-item" title="Уменьшить">−</button>
+        <button type="button" id="bigger-item" title="Увеличить">+</button>
+        <button type="button" id="delete-item" title="Удалить">⌫</button>
+      </div>
+    </section>
+
+    <aside class="catalog">
+      <div class="catalog-heading"><div><h2>Выбери предметы ♡</h2><p>Добавляй и двигай их по комнате</p></div><span class="tiny-cat">🐾</span></div>
+      <nav class="categories" aria-label="Категории">
+        <button class="category active" data-category="all" type="button">Всё</button>
+        <button class="category" data-category="furniture" type="button">Мебель</button>
+        <button class="category" data-category="decor" type="button">Декор</button>
+        <button class="category" data-category="plants" type="button">Растения</button>
+        <button class="category" data-category="toys" type="button">Игрушки</button>
+      </nav>
+      <div class="item-grid" id="item-grid"></div>
+    </aside>
+  </main>
+
+  <section class="pet-life" aria-label="Уход за котёнком">
+    <div class="pet-life-heading"><div><span class="eyebrow">YOUR LITTLE FRIEND</span><h2>Маленькая жизнь Пупка ♡</h2><p>Заботься о нём, наряжай и смотри, как он растёт</p></div><div class="growth-card"><span id="pet-stage">Крошечный котёнок</span><strong><span id="pet-xp">0</span> / 100 опыта</strong><div class="growth-track"><i id="pet-growth-bar"></i></div></div></div>
+    <div class="pet-tabs" role="tablist" aria-label="Разделы питомца">
+      <button class="pet-tab active" data-pet-tab="wardrobe" type="button">👗 Гардероб</button>
+      <button class="pet-tab" data-pet-tab="bath" type="button">🫧 Ванная</button>
+      <button class="pet-tab" data-pet-tab="care" type="button">🍓 Забота</button>
+    </div>
+    <div class="pet-content">
+      <div class="pet-preview">
+        <div class="pet-scene" id="pet-scene">
+          <span class="pet-scene-sparkle sparkle-one">✦</span><span class="pet-scene-sparkle sparkle-two">♡</span>
+          <div class="bath-effects" id="bath-effects" aria-hidden="true"></div>
+          <div class="pet-avatar" id="pet-avatar">
+
+            <span class="pet-outfit" id="pet-outfit" aria-hidden="true"></span>
+          </div>
+          <div class="pet-nameplate">Пупок <span>♡</span></div>
+        </div>
+        <div class="pet-meters"><div><span>Сытость</span><b id="hunger-value">80%</b><i><em id="hunger-bar" style="width:80%"></em></i></div><div><span>Чистота</span><b id="clean-value">80%</b><i><em id="clean-bar" style="width:80%"></em></i></div><div><span>Настроение</span><b id="mood-value">90%</b><i><em id="mood-bar" style="width:90%"></em></i></div></div>
+      </div>
+      <div class="pet-options" id="pet-options">
+        <h3 id="pet-panel-title">Подбери Пупку образ ♡</h3>
+        <p id="pet-panel-description">Выбирай аксессуары — они останутся на нём.</p>
+        <div class="pet-choice-grid" id="pet-choice-grid"></div>
+        <div class="pet-actions" id="pet-actions"></div>
+        <p class="pet-feedback" id="pet-feedback" aria-live="polite">Пупок ждёт твоих идей!</p>
+      </div>
+    </div>
+    <p class="save-note">♡ Прогресс, одежда и комната сохраняются автоматически на этом устройстве.</p>
+  </section>
+  <footer>Made with love for Пупок ♡</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
